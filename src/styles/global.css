@@ -28,3 +28,10 @@
 
 /* Keep offscreen reveal translations from widening the mobile layout viewport. */
 main{overflow-x:clip}
+
+/* Balance the desktop copy between the header and the bottom address row. */
+@media(min-width:1200px) and (min-height:701px){
+  .hero-inner{padding-top:32px}
+  .hero-copy{margin-block:auto}
+  .hero-foot{margin-top:32px}
+}
