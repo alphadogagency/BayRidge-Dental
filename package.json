@@ -20,5 +20,8 @@
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource/dm-sans": "^5.3.0",
     "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "node": "^22.23.4"
   }
 }
