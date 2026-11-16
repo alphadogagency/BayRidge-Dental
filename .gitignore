@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env*
+.DS_Store
+.impeccable/
+docs/
+AGENTS.md
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+prompt-log.md
