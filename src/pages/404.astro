@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Arrow from '../components/Arrow.astro';
+import { phone } from '../data/site';
+---
+<Base title="Page Not Found | BayRidge Dental" description="This page could not be found. Visit the BayRidge Dental homepage or call 585.347.4884.">
+  <PageHead title="Page Not Found" lead="We couldn’t find the page you were looking for." actions={false}>
+    <div class="page-actions"><a class="button" href="/">Back To Home <Arrow /></a><a class="text-link" href={phone.href}>Call {phone.display} <Arrow /></a></div>
+  </PageHead>
+  <div class="page-end"></div>
+  <OtherServices />
+</Base>

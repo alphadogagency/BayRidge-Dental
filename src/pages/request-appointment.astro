@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import Arrow from '../components/Arrow.astro';
+import { phone } from '../data/site';
+// Service choices match the current site's contact form.
+const options = ['Dental Cleaning/Exam', 'Cosmetic Dentistry', 'Filling(s)', 'Broken Tooth', 'Emergency', 'Other'];
+// NOT CONNECTED: no delivery address or sending service has been chosen yet.
+// When one is, set the form's method/action (or handler), make the button type="submit",
+// add spam protection, remove the notice and send successful requests to /thank-you/.
+---
+<Base title="Request An Appointment | BayRidge Dental In Webster, NY" description="Request an appointment at BayRidge Dental in Webster, NY, or call 585.347.4884.">
+  <PageHead title="Request An Appointment" lead="Contact BayRidge Dental today for an appointment at 585.347.4884, or send us your details below." trail={[{ label: 'Contact', href: '/contact/' }]} actions={false} />
+  <div class="page-body wrap">
+    <div class="request">
+      <p class="form-notice" role="note"><strong>Preview only.</strong> This form is not connected yet, so requests are not delivered. Please call <a href={phone.href}>{phone.display}</a> to schedule.</p>
+      <form class="request-form" id="request-form" novalidate>
+        <p class="form-hint">Fields marked with * are required.</p>
+        <div class="field"><label for="name">Your Name *</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="field-pair">
+          <div class="field"><label for="email">Your Email *</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        </div>
+        <div class="field"><label for="service">Service Requested</label><select id="service" name="service">{options.map(o => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="message">Your Message</label><textarea id="message" name="message" rows="5"></textarea></div>
+        <div class="field honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <p class="form-fine">For a dental emergency, please call our office instead of using this form.</p>
+        <button class="button" type="button" id="request-submit">Send My Request <Arrow /></button>
+        <p class="form-status" id="request-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <VisitCard />
+  </div>
+  <script>
+    const button = document.getElementById('request-submit');
+    const status = document.getElementById('request-status');
+    button?.addEventListener('click', () => {
+      if (status) status.textContent = 'This form is not connected yet, so nothing was sent. Please call 585.347.4884 to schedule.';
+    });
+  </script>
+</Base>
