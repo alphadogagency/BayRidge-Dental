@@ -26,3 +26,21 @@
 /category/* /blog/ 301
 /tag/* /blog/ 301
 /author/* /blog/ 301
+
+# Old WordPress file addresses
+/wp-content/uploads/2024/01/BayRidge-Dental-Savings-Plan-Brochure.pdf /pdf/bayridge-dental-savings-plan-brochure.pdf 301
+/wp-content/uploads/2022/05/Financial-Agreement-BayRidge-v1.3.pdf /pdf/financial-agreement.pdf 301
+/wp-content/uploads/2022/05/HIPAA-BayRidge-v1.3.pdf /pdf/hipaa-privacy-notice.pdf 301
+/wp-content/uploads/2022/05/Medical-History-BayRidge-v.1.3.pdf /pdf/medical-history.pdf 301
+/wp-content/uploads/2022/05/ADA_Patient_Screening_Form-converted.pdf /forms/ 301
+/feed /blog/ 301
+/feed/ /blog/ 301
+/blog/page/* /blog/ 301
+/2016/* /blog/ 301
+/2017/* /blog/ 301
+/2018/* /blog/ 301
+/2023/* /blog/ 301
+/from-our-patients /reviews/ 301
+/from-our-patients/ /reviews/ 301
+/our-staff/about-the-dentist /about/ 301
+/our-staff/about-the-dentist/ /about/ 301
