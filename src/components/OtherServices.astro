@@ -1,0 +1,13 @@
+---
+import Arrow from './Arrow.astro';
+import { serviceLinks } from '../data/site';
+interface Props { current?: string; }
+const { current } = Astro.props;
+const list = serviceLinks.filter(s => s.href !== current);
+---
+<section class="care other-services" aria-labelledby="other-services-title">
+  <div class="wrap">
+    <div class="section-intro" data-reveal="up"><h2 id="other-services-title">More Care <em>At BayRidge.</em></h2><a class="text-link" href="/services/">See All Dental Services <Arrow /></a></div>
+    <div class="service-list service-list-grid" data-reveal="up">{list.map(s => <a href={s.href}><div><h3>{s.label}</h3><p>{s.description}</p></div><Arrow /></a>)}</div>
+  </div>
+</section>

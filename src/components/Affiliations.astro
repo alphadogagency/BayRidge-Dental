@@ -1,0 +1,12 @@
+---
+const logos = [
+  ['/images/logo-aacd.png', 'American Academy of Cosmetic Dentistry'],
+  ['/images/logo-agd.png', 'Academy of General Dentistry'],
+  ['/images/logo-ada.png', 'American Dental Association'],
+  ['/images/logo-seattle.png', 'Seattle Study Club'],
+  ['/images/logo-spear.png', 'Spear'],
+];
+---
+<ul class="affiliations" aria-label="Professional memberships and education" data-reveal="up">
+  {logos.map(([src, alt]) => <li><img src={src} alt={alt} width="225" height="106" loading="lazy" /></li>)}
+</ul>

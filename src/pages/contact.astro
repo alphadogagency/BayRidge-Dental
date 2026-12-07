@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Arrow from '../components/Arrow.astro';
+import { phone, email, directions } from '../data/site';
+const map = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11634.880313632702!2d-77.50196!3d43.194384!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6819843024633e8e!2sBayRidge%20Dental!5e0!3m2!1sen!2sus!4v1638108843421!5m2!1sen!2sus';
+---
+<Base title="Contact BayRidge Dental | Dentist In Webster, NY" description="Contact BayRidge Dental at 1991 Empire Blvd, Webster, NY 14580. Call 585.347.4884 for an appointment.">
+  <PageHead title="Contact Us" lead="Dr. Joel Carangelo of BayRidge Dental is committed to providing extraordinary family dental care with long-term, predictable results." actions={false} />
+
+  <section class="contact section wrap" aria-labelledby="touch-title">
+    <div class="contact-details">
+      <h2 id="touch-title">Get <em>In Touch.</em></h2>
+      <p>Contact BayRidge Dental today for an appointment at {phone.display}.</p>
+      <dl class="contact-list">
+        <div><dt>Call Us</dt><dd><a href={phone.href}>{phone.display}</a></dd></div>
+        <div><dt>Email Us</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+        <div><dt>Practice Address</dt><dd><address>1991 Empire Blvd<br />Webster, NY 14580</address><a class="text-link" href={directions}>Get Directions <Arrow /></a></dd></div>
+        <div><dt>Hours Of Operation</dt><dd>Monday–Thursday, 8:30 am–5:00 pm<br />Friday, by appointment only</dd></div>
+      </dl>
+      <a class="button" href={phone.href}>Call {phone.display} <Arrow /></a>
+    </div>
+    <div class="contact-map">
+      <h2 class="map-title">Visit Our Location</h2>
+      <div class="embed"><iframe src={map} title="Map showing BayRidge Dental at 1991 Empire Boulevard, Webster, NY" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <section class="contact-about wrap" aria-label="About the practice" data-reveal="up">
+    <p>As a cosmetic dentist, Dr. Carangelo offers premier dentistry techniques for patients in Webster and the Rochester area.</p>
+    <p>The goal of our practice is to ensure the health, longevity, and function of your natural teeth. We strive to understand our patients’ needs and desires, and then customize a complete, comprehensive dental care plan that is unique to each individual. Our <a href="/services/">services</a> include dental cleanings and exams, teeth whitening, cosmetic dentistry, fillings, dental crowns and bridges, dentures, root canals, and much more.</p>
+    <p>If you are looking for a general or cosmetic dentist in Webster, Penfield, Ontario, Macedon, or Irondequoit, look no further.</p>
+  </section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Affiliations from '../components/Affiliations.astro';
+import Arrow from '../components/Arrow.astro';
+const tour = 'https://www.google.com/maps/embed?pb=!4v1706150209128!6m8!1m7!1sCAoSLEFGMVFpcE5Xa2o5REMxaU1FTkFDMEhiOExxaHNWN1Nib3I0dXpCdjlmY0tl!2m2!1d43.194390299249!2d-77.501930846694!3f32.63!4f-10.819999999999993!5f0.7820865974627469';
+---
+<Base title="About BayRidge Dental | Family Dentist In Webster, NY" description="BayRidge Dental is committed to providing extraordinary family dental care in Webster, NY. Meet Dr. Joel A. Carangelo and tour our office.">
+  <PageHead title="About Us" lead="BayRidge Dental is committed to providing extraordinary family dental care with long-term, predictable results." image={{ src: '/images/office.webp', alt: 'BayRidge Dental’s illuminated office in Webster', width: 1100, height: 620, position: '50% 60%' }} />
+  <div class="page-body wrap">
+    <article class="prose">
+      <p>If you are looking for a general or cosmetic dentist in Webster, Penfield, Ontario, Macedon, or Irondequoit, look no further.</p>
+      <p>The goal of our practice is to ensure the health, longevity, and function of your natural teeth. We strive to understand our patients’ needs and desires, then customize a complete and comprehensive dental care plan that is unique to each individual.</p>
+      <p>Our <a href="/services/">services</a> include dental cleanings and exams, teeth whitening, cosmetic dentistry, fillings, dental crowns and bridges, dentures, root canals, and much more.</p>
+    </article>
+    <VisitCard />
+  </div>
+
+  <section class="practice section wrap about-doctor" aria-labelledby="doctor-title">
+    <div class="portrait-composition" data-reveal="left"><img src="/images/dr-carangelo.webp" alt="Dr. Joel A. Carangelo" width="600" height="781" loading="lazy" /><div class="portrait-caption"><strong>Joel A. Carangelo</strong><span>DDS, FAGD</span></div></div>
+    <div class="practice-copy" data-reveal="right">
+      <h2 id="doctor-title">About <em>Dr. Carangelo.</em></h2>
+      <p>For over 20 years, Dr. Carangelo has been providing general dentistry services to his patients in a caring, conscientious manner.</p>
+      <p>A University at Buffalo graduate and residency trained, Dr. Carangelo is Board Certified in General Dentistry. Committed to continuing dental education, he has earned a Fellowship in the Academy of General Dentistry. He also holds membership and is active in many dental organizations at the local, state, and national levels.</p>
+      <p>Dr. Carangelo is dedicated to exceptional dental care and personalized service. The practice emphasizes a comprehensive approach in the treatment of dental disease. Newly constructed and equipped with the latest dental technology, BayRidge Dental was founded in 2011 and meets the needs of the growing Webster community.</p>
+      <p>Dr. Carangelo resides in Webster with his wife and two children. They are committed to the Webster community and the growth of small businesses in the area.</p>
+      <a class="text-link" href="/our-staff/">Meet Your Dental Team <Arrow /></a>
+    </div>
+  </section>
+  <div class="wrap"><Affiliations /></div>
+
+  <section class="tour section wrap" aria-labelledby="tour-title">
+    <div class="tour-copy" data-reveal="up"><h2 id="tour-title">Tour <em>Our Office.</em></h2><p>Step into our virtual office space and take a look around our practice. See our advanced dental equipment, modern decor, and even the artwork in the hallways. Familiarize yourself with our treatment rooms and ease any anxieties you might have about an upcoming visit.</p></div>
+    <div class="embed" data-reveal="up"><iframe src={tour} title="Virtual tour of the BayRidge Dental office" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+  <CallPanel title="Come See Us <em>In Webster.</em>" text="Contact BayRidge Dental today for an appointment at 585.347.4884." />
+</Base>

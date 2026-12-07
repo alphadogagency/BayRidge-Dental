@@ -1,0 +1,24 @@
+---
+import Arrow from './Arrow.astro';
+import { phone } from '../data/site';
+interface Props {
+  title: string;
+  lead?: string;
+  trail?: { label: string; href: string }[];
+  image?: { src: string; alt: string; width: number; height: number; position?: string };
+  actions?: boolean;
+}
+const { title, lead, trail = [], image, actions = true } = Astro.props;
+---
+<section class:list={['page-head', { 'page-head-plain': !image }]} aria-labelledby="page-title">
+  <div class="wrap page-head-inner">
+    <div class="page-head-copy">
+      <nav class="trail" aria-label="Breadcrumb"><a href="/">Home</a>{trail.map(t => <><span aria-hidden="true">/</span><a href={t.href}>{t.label}</a></>)}<span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+      <h1 id="page-title" set:html={title} />
+      {lead && <p class="page-lead">{lead}</p>}
+      <slot />
+      {actions && <div class="page-actions"><a class="button" href={phone.href}>Call {phone.display} <Arrow /></a><a class="text-link" href="/contact/">Contact Our Office <Arrow /></a></div>}
+    </div>
+    {image && <div class="page-head-media"><img src={image.src} alt={image.alt} width={image.width} height={image.height} style={image.position ? `object-position:${image.position}` : undefined} fetchpriority="high" /></div>}
+  </div>
+</section>

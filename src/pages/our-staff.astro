@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Affiliations from '../components/Affiliations.astro';
+
+const team = [
+  { name: 'Jenny', role: 'Registered Dental Hygienist', image: '/images/staff-jenny.webp', width: 700, height: 1035, bio: 'Jenny joined BayRidge Dental in 2014. Jenny attended the Dental Hygiene Program at Monroe Community College and graduated with honors in 2005. Jenny is licensed to administer and monitor local infiltration anesthesia and nitrous oxide anesthesia, and she is a member of the Rochester Dental Hygiene Study Club. Jenny resides in Penfield with her husband Nate and her son Maddox. During her free time, Jenny enjoys spending time with her family and friends, and she also enjoys activities such as gardening, cooking, traveling, boating, and fishing.' },
+  { name: 'Kati', role: 'Registered Dental Assistant', image: '/images/staff-kati.webp', width: 400, height: 554, bio: 'Kati joined our team in 2019. She attended Erie Community College for dental assisting and graduated in 2012. Kati started as an assistant in high school and has loved it ever since. Her favorite part about dental assisting is that no day is ever the same and she enjoys establishing relationships with her patients. She grew up in Webster and now resides in Greece with her pug, Pete. On her off time, Kati enjoys hiking, festivals and being around her niece and nephews.' },
+  { name: 'Amber', role: 'Practice Manager', image: '/images/staff-amber.webp', width: 500, height: 750, bio: 'Amber joined BayRidge Dental in May of 2020. Amber has a Bachelors in Health Care Administration and is also a Fellow with the American Association of Dental Office Managers (AADOM). Amber resides in Hamlin with her husband David, and their three daughters Tenley, Teagan and Taylor. She enjoys camping and spending time with her family and friends.' },
+];
+// Listed on the current site without a photo or biography yet.
+const more = [
+  ['Kelly', 'Registered Dental Hygienist'],
+  ['Brandy', 'Registered Dental Hygienist'],
+  ['Sara', 'Dental Assistant'],
+  ['Leah', 'Front Desk'],
+];
+---
+<Base title="Our Staff | BayRidge Dental In Webster, NY" description="Meet Dr. Joel A. Carangelo, DDS, FAGD and the dental team at BayRidge Dental in Webster, NY.">
+  <PageHead title="Our Staff" lead="Meet Dr. Carangelo and the team who care for you at BayRidge Dental." trail={[{ label: 'About', href: '/about/' }]} actions={false} />
+
+  <section class="practice section wrap staff-doctor" aria-labelledby="doctor-title">
+    <div class="portrait-composition"><img src="/images/dr-carangelo.webp" alt="Dr. Joel A. Carangelo" width="600" height="781" /><div class="portrait-caption"><strong>Joel A. Carangelo</strong><span>DDS, FAGD</span></div></div>
+    <div class="practice-copy">
+      <h2 id="doctor-title">Joel A. Carangelo, <em>DDS, FAGD</em></h2>
+      <p>For over 20 years, Dr. Carangelo has been providing general dentistry services to his patients in a caring, conscientious manner. A University at Buffalo graduate and residency trained, Dr. Carangelo is Board Certified in General Dentistry. Committed to continuing dental education, he has earned a Fellowship in the Academy of General Dentistry. He also holds membership and is active in many dental organizations at the local, state, and national levels.</p>
+      <p>Dr. Carangelo is dedicated to exceptional dental care and personalized service. The practice emphasizes a comprehensive approach in the treatment of dental disease. Newly constructed and equipped with the latest dental technology, BayRidge Dental was founded in 2011 and meets the needs of the growing Webster community.</p>
+      <p>Dr. Carangelo resides in Webster with his wife and two children. They are committed to the Webster community and the growth of small businesses in the area.</p>
+    </div>
+  </section>
+  <div class="wrap"><Affiliations /></div>
+
+  <section class="team section" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 id="team-title" data-reveal="up">Your <em>Dental Team.</em></h2>
+      <div class="team-grid">
+        {team.map(person => (
+          <article class="team-member" data-reveal="up">
+            <img src={person.image} alt={`${person.name}, ${person.role}`} width={person.width} height={person.height} loading="lazy" />
+            <h3>{person.name}</h3>
+            <p class="team-role">{person.role}</p>
+            <p>{person.bio}</p>
+          </article>
+        ))}
+      </div>
+      <ul class="team-more" data-reveal="up">
+        {more.map(([name, role]) => <li><strong>{name}</strong><span>{role}</span></li>)}
+      </ul>
+    </div>
+  </section>
+  <CallPanel title="We’d Love <em>To Meet You.</em>" text="New patients are welcome. Contact BayRidge Dental today for an appointment at 585.347.4884." />
+</Base>

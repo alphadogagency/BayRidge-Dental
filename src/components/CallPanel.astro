@@ -1,0 +1,12 @@
+---
+import Arrow from './Arrow.astro';
+import { phone } from '../data/site';
+interface Props { title: string; text: string; id?: string; }
+const { title, text, id = 'call-panel-title' } = Astro.props;
+---
+<section class="call-section wrap" aria-labelledby={id}>
+  <div class="call-panel" data-reveal="up">
+    <div><h2 id={id} set:html={title} /><p>{text}</p></div>
+    <div class="call-panel-actions"><a class="button button-light" href={phone.href}>Call {phone.display} <Arrow /></a><a class="text-link" href="/contact/">Contact Our Office <Arrow /></a></div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import Arrow from '../components/Arrow.astro';
+import { phone } from '../data/site';
+const brochure = '/pdf/bayridge-dental-savings-plan-brochure.pdf';
+// Plan contents and savings are taken from the practice's current published brochure.
+// Membership fees are left to the brochure and the office until the updated prices are confirmed.
+const coverage = [
+  ['Periodic Exams', '2 per year', 'Free'],
+  ['Regular Cleaning', '2 per year', 'Free'],
+  ['Periodontal Cleaning', '2 per year', 'Free'],
+  ['Bite-Wing X-Rays', '1 set per year', 'Free'],
+  ['Periodontal Scaling', '', '20% off'],
+  ['Fillings', '', '20% off'],
+  ['Implant Services', 'Excluding surgery', '20% off'],
+  ['Crowns / Bridges', '', '15% off'],
+  ['Veneers', '', '15% off'],
+  ['Dentures / Partials', '', '15% off'],
+  ['All Other Dental Procedures', 'Including all other whitening treatments', '20% off'],
+];
+---
+<Base title="BayRidge Dental Savings Plan | Webster, NY" description="The BayRidge Dental Savings Plan gives individuals and families without dental coverage access to quality, affordable dental care in Webster, NY.">
+  <PageHead title="BayRidge Dental Savings Plan" lead="Everyone deserves a healthy smile!" actions={false}>
+    <div class="page-actions"><a class="button" href={phone.href}>Call Our Office To Enroll <Arrow /></a><a class="text-link" href={brochure}>Download Our Brochure (PDF) <Arrow /></a></div>
+  </PageHead>
+  <div class="page-body wrap">
+    <article class="prose">
+      <h2>About The BayRidge Dental Savings Plan</h2>
+      <p>Our dental savings plan is designed to provide individuals and families without dental coverage access to quality and affordable dental care. Coverage includes periodic exams, cleanings, x-rays, and various dental procedures.</p>
+      <p>Discounts available for orthodontics and specialist treatments. Special offers for multiple plan purchases and early treatment scheduling. Payment plans with 0% APR options available.</p>
+
+      <h2>Annual Plans</h2>
+      <div class="plan-pair">
+        <div><h3>Child Plan</h3><p>Includes 2 exams, routine cleanings, 2 fluoride treatments, and all recommended x-rays.</p></div>
+        <div><h3>Adult Plan</h3><p>Includes 2 exams, routine cleanings, 2 fluoride treatments, oral cancer screening, and all recommended x-rays.</p></div>
+      </div>
+      <p>For current membership fees, see <a href={brochure}>our brochure</a> or call our office at <a href={phone.href}>{phone.display}</a>.</p>
+
+      <h2>Coverage</h2>
+      <table class="coverage">
+        <thead><tr><th scope="col">Procedure</th><th scope="col">Savings</th></tr></thead>
+        <tbody>{coverage.map(([name, note, saving]) => <tr><th scope="row">{name}{note && <span>{note}</span>}</th><td>{saving}</td></tr>)}</tbody>
+      </table>
+      <p class="fine">Orthodontics not included. If any treatment by a specialist is required, discount does not apply.</p>
+
+      <h2>Our Plans Are Great For</h2>
+      <ul><li>Retired seniors</li><li>Uninsured employees</li><li>Contract or freelance employees</li><li>Families</li><li>Small business owners</li></ul>
+
+      <h2>Enroll Today</h2>
+      <p>Enrollment is easy. Give our office a call to get started.</p>
+      <p><a class="button" href={phone.href}>Call {phone.display} <Arrow /></a></p>
+
+      <h2>Terms And Conditions</h2>
+      <p>It is important to us that you understand the terms and conditions of the BayRidge Dental Savings Plan so we are not hiding it in the “fine print”. Payment for service is expected at the time it is rendered in order to receive your savings unless previous financial arrangements are made. Fees may be paid by cash, check, credit or FSA/HSA cards.</p>
+      <p>BayRidge Dental Savings Plan is not dental insurance and does not serve as a substitute for comprehensive dental insurance coverage. Participation will terminate automatically if the patient obtains dental insurance. Discounts may not be used in conjunction with any other discount plans or insurance programs. This plan does not cover expenses incurred from Workers Compensation claims related to injuries or trauma-related injuries such as auto accidents.</p>
+      <p>BayRidge Dental reserves the right to make changes to these terms and conditions at any time. Once membership is purchased, fees are non-refundable. Membership period is valid for one year from date of enrollment.</p>
+    </article>
+    <VisitCard />
+  </div>
+</Base>

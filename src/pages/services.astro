@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Arrow from '../components/Arrow.astro';
+
+const items = [
+  { title: 'Dental Cleanings, Exams, And Second Opinions', href: '/dental-cleanings/', image: '/images/cleanings.webp', alt: 'A smiling family outdoors', position: '50% 30%', text: ['Dental cleanings and exams are important to your oral and overall health. Proper oral hygiene along with a good home-care regimen and professional cleanings can help you maintain a healthy and bright smile for life. To ensure the health of your teeth and gums, and to help prevent cavities and gum disease, we encourage cleanings every six months.'] },
+  { title: 'Cosmetic Dentistry', href: '/cosmetic-dentistry/', image: '/images/cosmetic.webp', alt: 'A woman smiling', position: '70% 30%', text: ['Our cosmetic dentistry procedures can transform your smile and enhance your appearance. Even the most subtle change will make a dramatic difference. Dr. Carangelo can lighten discolored or stained teeth with tooth whitening (bleaching). Dental bonding and porcelain veneers will improve the appearance of chipped, broken, spaced, or misshaped teeth. Smile makeovers can completely change the appearance of your smile.'] },
+  { title: 'Orthodontics', href: '/orthodontics/', image: '/images/orthodontics.webp', alt: 'A clear aligner held against a blue background', position: '75% 50%', text: ['BayRidge Dental is proud to offer short-term orthodontics. The procedure is for older teens and adults who want a great smile in as little time as possible. Unlike porcelain veneers and other cosmetic procedures that can alter the original teeth, this orthodontic treatment focuses on the cosmetics of the front teeth, using clear braces to align teeth to their most natural and beautiful position in as little as six months. Call today to schedule a complimentary consultation.'] },
+  { title: 'Dental Implants', href: '/dental-implants/', image: '/images/implants.webp', alt: 'A dentist matching tooth shades with a patient', position: '45% 50%', text: ['Dental implants are the ideal solution for missing teeth or to help retain a full or partial denture. Whether it is one or multiple teeth that are missing, dental implants provide the most natural and secure method of tooth replacement that dentistry has to offer.'] },
+  { title: 'Restorative', href: '/restorative-dentistry/', image: '/images/crowns.webp', alt: 'A smiling woman, illustrating the practice’s restorative dentistry services', position: '50% 30%', text: ['As a general practice, Dr. Carangelo has the training and experience to perform a wide variety of dental procedures, including white fillings, same-day caps and crowns, bridges, root canals, partial/full dentures, oral surgery, and full mouth reconstruction.', 'If any treatment requires specialty care, Dr. Carangelo works intimately with a top team of local specialists to provide his patients the best care possible.'] },
+  { title: 'Emergency', href: '/emergency-dental-care/', image: '/images/emergency.webp', alt: 'A family playing baseball together outside', position: '60% 50%', text: ['BayRidge Dental provides convenient same-day emergency dental appointments. Whether it is a broken tooth or filling, trauma, or infection, Dr. Carangelo and his team will get you comfortable in as little time as possible.'] },
+];
+---
+<Base title="Dental Services In Webster, NY | BayRidge Dental" description="Dental cleanings, cosmetic dentistry, orthodontics, dental implants, restorative dentistry and emergency care at BayRidge Dental in Webster, NY.">
+  <PageHead title="Our Services" lead="From regular checkups to restorative treatment, explore dental care for your family at BayRidge Dental in Webster." />
+  <div class="service-rows wrap">
+    {items.map((item, i) => (
+      <article class="service-row" data-reveal={i % 2 ? 'right' : 'left'}>
+        <a class="service-row-media" href={item.href} tabindex="-1" aria-hidden="true"><img src={item.image} alt="" loading="lazy" width="600" height="400" style={`object-position:${item.position}`} /></a>
+        <div>
+          <h2>{item.title}</h2>
+          {item.text.map(t => <p>{t}</p>)}
+          <a class="text-link" href={item.href} aria-label={`Learn more about ${item.title}`}>Learn More <Arrow /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <CallPanel title="Questions About <em>Your Care?</em>" text="Contact BayRidge Dental today for an appointment at 585.347.4884." />
+</Base>

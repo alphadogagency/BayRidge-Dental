@@ -1,0 +1,81 @@
+---
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/global.css';
+import { phone, email, navigation, serviceLinks, onlinePayments, facebook } from '../data/site';
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: 'BayRidge Dental',
+  url: 'https://bayridgedentalcare.com/',
+  telephone: '+1-585-347-4884',
+  email,
+  address: { '@type': 'PostalAddress', streetAddress: '1991 Empire Boulevard', addressLocality: 'Webster', addressRegion: 'NY', postalCode: '14580', addressCountry: 'US' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/bird.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip To Content</a>
+    <div class="utility"><div class="wrap"><span>General & Family Dentistry In Webster, NY</span><span class="utility-links"><a href="/forms/">Patient Forms & Payments</a><a href={onlinePayments}>Online Payments</a></span></div></div>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="BayRidge Dental home"><img src="/images/logo.png" alt="BayRidge Dental — Joel A. Carangelo, DDS, FAGD" width="700" height="279" /></a>
+
+        <a class="button header-call" href={phone.href}><span class="desktop-call">Call To Schedule</span><span class="mobile-call">Call Us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C9 20 4 15 3 6a2 2 0 0 1 2-2Z"/></svg></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
+        <nav id="navigation" class="navigation" aria-label="Main navigation">
+          {navigation.map(item => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer"><div class="wrap"><div class="footer-main"><a class="brand" href="/" aria-label="BayRidge Dental home"><img src="/images/logo.png" alt="BayRidge Dental" width="700" height="279" loading="lazy" /></a><div><h2>Let’s Stay In Touch</h2><a href={phone.href}>{phone.display}</a><a href={`mailto:${email}`}>{email}</a><a href="/contact/">Contact Our Office</a><a href={facebook}>Facebook</a></div><div><h2>Our Services</h2>{serviceLinks.map(s => <a href={s.href}>{s.short}</a>)}</div><div><h2>Find Your Way</h2><a href="/about/">About BayRidge</a><a href="/our-staff/">Our Team</a><a href="/services/">All Dental Services</a><a href="/bayridge-dental-savings-plan/">Savings Plan</a><a href="/forms/">Forms & Payments</a><a href={onlinePayments}>Online Payments</a></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} BayRidge Dental</span><span>1991 Empire Boulevard, Webster, NY 14580</span><span>Dental Marketing by <a href="https://alphadogdentalmarketing.com">Alpha Dog Dental</a></span></div></div></footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('.navigation');
+      if (toggle && nav) {
+        document.documentElement.classList.add('menu-ready');
+        function closeMenu(returnFocus = false) { toggle!.setAttribute('aria-expanded','false'); toggle!.setAttribute('aria-label','Open navigation'); nav!.classList.remove('open'); if(returnFocus) toggle!.focus(); }
+        toggle.addEventListener('click',()=>{ const open=toggle.getAttribute('aria-expanded')!=='true'; toggle.setAttribute('aria-expanded',String(open)); toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation'); nav.classList.toggle('open',open); });
+        document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true')closeMenu(true);});
+        document.addEventListener('click',e=>{if(!(e.target instanceof Node))return;if(!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});
+        nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu()));
+        nav.addEventListener('focusout',()=>{requestAnimationFrame(()=>{if(!nav.contains(document.activeElement)&&document.activeElement!==toggle)closeMenu();});});
+        matchMedia('(min-width: 901px)').addEventListener('change',()=>closeMenu());
+      }
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const groups = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      const reveal = (el:HTMLElement) => {el.classList.remove('reveal-pending');el.classList.add('revealed');};
+      let observer:IntersectionObserver|undefined;
+      function showAll(){groups.forEach(reveal);observer?.disconnect();}
+      if(!motion.matches && 'IntersectionObserver' in window){
+        try {
+          observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){reveal(entry.target as HTMLElement);observer?.unobserve(entry.target);}}),{threshold:0.08});
+          groups.forEach(el=>{observer!.observe(el);if(el.getBoundingClientRect().top>window.innerHeight)el.classList.add('reveal-pending');});
+        } catch {showAll();}
+      }
+      motion.addEventListener('change',showAll);
+      document.addEventListener('focusin',e=>{if(e.target instanceof HTMLElement){const group=e.target.closest<HTMLElement>('[data-reveal]');if(group)reveal(group);}});
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const id=a.getAttribute('href')!.slice(1);const target=document.getElementById(id);target?.querySelectorAll<HTMLElement>('[data-reveal]').forEach(reveal);if(target?.matches('[data-reveal]'))reveal(target);}));
+    </script>
+  </body>
+</html>
