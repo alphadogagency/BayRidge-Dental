@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import CallPanel from '../components/CallPanel.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Arrow from '../components/Arrow.astro';
+import { services, type Service } from '../data/services';
+import { posts, formatDate, type Post } from '../data/blog';
+
+// Service pages and blog posts both live at top-level addresses, as on the current site.
+export function getStaticPaths() {
+  return [
+    ...services.map(service => ({ params: { slug: service.slug }, props: { service } })),
+    ...posts.map(post => ({ params: { slug: post.slug }, props: { post } })),
+  ];
+}
+interface Props { service?: Service; post?: Post; }
+const { service, post } = Astro.props;
+const more = post ? posts.filter(p => p.slug !== post.slug).slice(0, 3) : [];
+---
+{service && (
+  <Base title={service.metaTitle} description={service.description}>
+    <PageHead title={service.title} lead={service.lead} image={service.image} trail={[{ label: 'Services', href: '/services/' }]} />
+    <div class="page-body wrap">
+      <article class="prose">
+        {service.blocks.map(([type, content]) => {
+          if (type === 'h2') return <h2 set:html={content} />;
+          if (type === 'h3') return <h3 set:html={content} />;
+          if (type === 'p') return <p set:html={content} />;
+          if (type === 'ul') return <ul>{(content as string[]).map(item => <li set:html={item} />)}</ul>;
+          return <ol>{(content as string[]).map(item => <li set:html={item} />)}</ol>;
+        })}
+      </article>
+      <VisitCard />
+    </div>
+    <CallPanel title={service.closing.title} text={service.closing.text} />
+    <OtherServices current={`/${service.slug}/`} />
+  </Base>
+)}
+{post && (
+  <Base title={`${post.title} | BayRidge Dental`} description={post.excerpt}>
+    <PageHead title={post.title} trail={[{ label: 'Blog', href: '/blog/' }]} actions={false} image={post.image ? { ...post.image, alt: post.image.alt || '' } : undefined}>
+      <p class="post-date">Posted <time datetime={post.date}>{formatDate(post.date)}</time></p>
+    </PageHead>
+    <div class="page-body wrap">
+      <article class="prose post-body" set:html={post.body} />
+      <VisitCard />
+    </div>
+    <section class="care other-services" aria-labelledby="more-posts-title">
+      <div class="wrap">
+        <div class="section-intro" data-reveal="up"><h2 id="more-posts-title">More From <em>Our Blog.</em></h2><a class="text-link" href="/blog/">See All Articles <Arrow /></a></div>
+        <div class="post-grid" data-reveal="up">
+          {more.map(p => (
+            <a class="post-card" href={`/${p.slug}/`}>
+              {p.image && <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy" />}
+              <div><span class="post-date">{formatDate(p.date)}</span><h3>{p.title}</h3></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </Base>
+)}

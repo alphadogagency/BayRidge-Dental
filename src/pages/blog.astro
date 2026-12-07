@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Arrow from '../components/Arrow.astro';
+import { posts, formatDate } from '../data/blog';
+---
+<Base title="Blog | BayRidge Dental In Webster, NY" description="Dental health articles and practice news from BayRidge Dental in Webster, NY.">
+  <PageHead title="Blog" lead="Dental health articles and practice news from BayRidge Dental." actions={false} />
+  <section class="blog-list section wrap" aria-label="Articles">
+    <div class="post-grid">
+      {posts.map((p, i) => (
+        <a class="post-card" href={`/${p.slug}/`} data-reveal={i > 2 ? 'up' : undefined}>
+          {p.image && <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading={i > 2 ? 'lazy' : undefined} />}
+          <div><span class="post-date">{formatDate(p.date)}</span><h2>{p.title}</h2><p>{p.excerpt}</p><span class="feature-link">Read Article <Arrow /></span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CallPanel title="Questions About <em>Your Smile?</em>" text="Contact BayRidge Dental today for an appointment at 585.347.4884." />
+</Base>
