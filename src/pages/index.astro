@@ -2,7 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { serviceLinks } from '../data/site';
 import Reviews from '../components/Reviews.astro';
-const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').map(s => [s.label, s.description, s.href]);
+// Homepage blurbs for these two come word for word from the current site's Featured Services.
+const featured: Record<string, string> = {
+  '/cosmetic-dentistry/': 'Improve your smile! The staff at BayRidge Dental provides a variety of cosmetic dentistry services in Webster, NY, including: tooth whitening, dental veneers, cosmetic orthodontics, crowns, inlays, and more…',
+  '/orthodontics/': 'Not your typical bulky braces - SureSmile® Clear Aligners are practically invisible! So, you can re-align your teeth and improve your smile, without anyone taking notice. No brackets, no wires, and no hassles.',
+};
+const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').map(s => [s.label, featured[s.href] ?? s.description, s.href]);
 ---
 <Base title="BayRidge Dental | Family Dentist In Webster, NY" description="Meet BayRidge Dental in Webster, NY. Explore family dentistry, same-day crowns, SureSmile clear aligners and more. Call to schedule your visit.">
       <section class="hero" aria-labelledby="hero-title">
@@ -10,9 +15,9 @@ const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-inner wrap">
           <div class="hero-copy">
-            <p class="hero-eyebrow"><span></span> Your Neighborhood Dentist · Webster, NY</p>
-            <h1 id="hero-title">Complete Dental Care.<br /><em>A Personal Connection.</em></h1>
-            <p class="hero-description">Thoughtful care for your family. A team that takes the time to know you. Welcome to BayRidge Dental.</p>
+            <p class="hero-eyebrow"><span></span> Webster’s Choice For</p>
+            <h1 id="hero-title">Complete &amp; Compassionate<br /><em>Dental Care.</em></h1>
+            <p class="hero-description">BayRidge Dental is a general and family dental practice that cares for patients in Webster and the greater Rochester, New York area.</p>
             <div class="hero-actions"><a class="button button-light" href="tel:+15853474884">Let’s Plan Your Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><span>New Patients Welcome</span></div>
           </div>
           <div class="hero-foot"><a class="hero-address" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Right Here In Webster<span>1991 Empire Boulevard</span></span></a><a class="hero-explore" href="#practice">A Little More About Us <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div>
@@ -32,11 +37,11 @@ const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').
 
       <section id="care" class="care section" aria-labelledby="care-title">
         <div class="wrap">
-          <div class="section-intro" data-reveal="up"><h2 id="care-title">Dental Care,<br /><em>Close To Home.</em></h2><p>From regular checkups to restorative treatment,<br /> explore care for your smile.</p></div>
+          <div class="section-intro" data-reveal="up"><h2 id="care-title">Featured <em>Services.</em></h2></div>
           <div class="care-layout">
             <a class="featured-care" href="/restorative-dentistry/" data-reveal="left">
               <img src="/images/crowns.webp" alt="A smiling woman, illustrating the practice’s restorative dentistry services" width="500" height="333" loading="lazy" />
-              <div><h3>Same-Day Crowns</h3><p>BayRidge offers same-day crowns, along with fillings, bridges and other restorative options. Talk with us about the care your tooth needs.</p><span class="feature-link">Explore Restorative Dentistry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
+              <div><h3>Same-Day Crowns</h3><p>As part of our complete dental care services, BayRidge Dental offers same-day crowns and caps. We also provide same-day service for tooth fillings, root canals, partial and full dentures, and more…</p><span class="feature-link">Explore Restorative Dentistry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
             </a>
             <div class="service-list" data-reveal="right">{services.map(([name,description,path]) => <a href={path}><div><h3>{name}</h3><p>{description}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>)}</div>
           </div>
@@ -45,8 +50,18 @@ const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').
 
       <section id="savings" class="savings-section section wrap" aria-labelledby="savings-title">
         <div class="savings-panel" data-reveal="up">
-          <div><h2 id="savings-title">No Insurance?<br /><em>Explore Our Savings Plan.</em></h2><p>The BayRidge Dental Savings Plan offers individuals and families without dental coverage a way to plan for their care.</p><a class="button button-light" href="/bayridge-dental-savings-plan/">Explore Our Savings Plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+          <div><h2 id="savings-title">No Dental Insurance?<br /><em>No Problem!</em></h2><p>The BayRidge Dental Savings Plan provides quality dental care - and can help you save money too. The plan includes: two teeth cleanings, two dental exams, and two fluoride treatments per year (for patients up to age 18). The plan also includes a full set of dental X-rays of your teeth; or Panorex and one set of bite-wing X-rays per year.</p><a class="button button-light" href="/bayridge-dental-savings-plan/">Explore Our Savings Plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
           <div class="savings-details"><h3>Child & Adult Plans</h3><p>See the current benefits, membership fees and full terms, or call our team with your questions.</p><span>The savings plan is not dental insurance.</span></div>
+        </div>
+      </section>
+
+      <section class="new-patients emergency-home wrap" aria-labelledby="emergency-title">
+        <div data-reveal="left"><h2 id="emergency-title">Fast <em>Emergency Service.</em></h2></div>
+        <div class="emergency-copy" data-reveal="right">
+          <p>At BayRidge Dental, we know that emergencies can happen when you least expect them. That’s why when Dr. Carangelo is in the office, we are available to provide same-day emergency appointments, guaranteed.</p>
+          <p>Whether it’s a broken tooth, toothache, or missing crown, we are here to help get you relief as soon as possible.</p>
+          <p>Walk-ins are welcome. As your dentist, Dr. Carangelo is committed to your dental health and serving you when the need arises.</p>
+          <a class="text-link" href="/emergency-dental-care/">Learn More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
       </section>
 

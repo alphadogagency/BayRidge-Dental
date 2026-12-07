@@ -179,3 +179,8 @@ main{overflow-x:clip}
 .reviews .section-intro{margin-bottom:44px}
 @media (max-width:1100px){.review-list{columns:2}}
 @media (max-width:620px){.review-list{columns:1}.review-card{padding:26px 24px 22px;margin-bottom:20px}}
+
+/* ---------- Homepage copy restored from the current site ---------- */
+.emergency-copy p{max-width:none;margin:0 0 16px}
+.emergency-copy .text-link{margin-top:10px}
+.team-more .team-soon{font-style:italic;margin-top:4px}
