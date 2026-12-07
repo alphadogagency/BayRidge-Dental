@@ -123,7 +123,7 @@ export const services: Service[] = [
       ['p', 'Fortunately, Dr. Carangelo and the team at BayRidge Dental can help.'],
       ['h2', 'Restorative Dental Procedures'],
       ['p', 'We can help restore the overall health of your teeth and gums (and help you feel like yourself again). We provide complete dental care, including a wide variety of restorative dental procedures, such as:'],
-      ['ul', ['Fillings (including white fillings, tooth-colored fillings)', 'Same-day caps, crowns, and bridges with <a href="https://www.cereconline.com">CEREC</a> technology', 'Root canals and root-canal therapy', 'Partial dentures and full dentures', 'Inlays, onlays, and veneers', 'Porcelain crowns and fixed bridges', 'Complete mouth reconstruction', 'Oral surgery and implant treatment']],
+      ['ul', ['Fillings (including white fillings, tooth-colored fillings)', 'Same-day caps, crowns, and bridges with CEREC technology', 'Root canals and root-canal therapy', 'Partial dentures and full dentures', 'Inlays, onlays, and veneers', 'Porcelain crowns and fixed bridges', 'Complete mouth reconstruction', 'Oral surgery and implant treatment']],
       ['h2', 'Experience Makes A Difference'],
       ['p', 'Dr. Carangelo works closely with a top team of dental specialists in the Rochester, New York area, providing you with the best dental care possible.'],
       ['h2', 'Fixing Problems Today & Preventing Problems For Tomorrow'],
