@@ -184,3 +184,14 @@ main{overflow-x:clip}
 .emergency-copy p{max-width:none;margin:0 0 16px}
 .emergency-copy .text-link{margin-top:10px}
 .team-more .team-soon{font-style:italic;margin-top:4px}
+
+/* ---------- Savings plan brochure panels and blog previous/next ---------- */
+.brochure{padding-bottom:112px}
+.brochure h2{font-size:49px;margin-bottom:36px}
+.brochure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.brochure-grid img{width:100%;height:auto;border-radius:20px;border:1px solid #d9d5cc}
+.post-main{min-width:0}
+.post-nav{display:flex;justify-content:space-between;gap:20px;margin-top:56px;padding-top:28px;border-top:1px solid #c4cbc7}
+.post-nav .post-prev span{margin-right:8px}
+@media (max-width:900px){.brochure{padding-bottom:80px}.brochure h2{font-size:41px}.brochure-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (max-width:620px){.brochure{padding-bottom:54px}.brochure h2{font-size:40px}.brochure-grid img{border-radius:14px}}

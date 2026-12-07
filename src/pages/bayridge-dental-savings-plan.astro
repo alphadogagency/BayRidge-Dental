@@ -7,6 +7,16 @@ import { phone } from '../data/site';
 const brochure = '/pdf/bayridge-dental-savings-plan-brochure.pdf';
 // Plan contents and savings are taken from the practice's current published brochure.
 // Membership fees are left to the brochure and the office until the updated prices are confirmed.
+// Panels of the printed brochure, shown as images on the current site.
+// Panel 2 (annual plans and membership fees) is left out until the updated prices are confirmed.
+const panelFiles = [1, 3, 4, 5, 6];
+const panels = [
+  'Brochure panel: Everyone deserves a healthy smile. The BayRidge Dental Savings Plan is designed to provide individuals and families without dental coverage access to quality and affordable dental care.',
+  'Brochure panel: Coverage, listing each procedure and its savings.',
+  'Brochure panel: BayRidge Dental, Joel A. Carangelo, DDS FAGD, 1991 Empire Blvd., Webster, NY 14580, 585.347.4884.',
+  'Brochure panel: Cherry. Smile now, pay later. Fast and easy payment plans, no hard credit checks, 0% APR options.',
+  'Brochure panel: No dental insurance? No problem! 585.347.4884.',
+];
 const coverage = [
   ['Periodic Exams', '2 per year', 'Free'],
   ['Regular Cleaning', '2 per year', 'Free'],
@@ -59,4 +69,11 @@ const coverage = [
     </article>
     <VisitCard />
   </div>
+  <section class="brochure wrap" aria-labelledby="brochure-title">
+    <h2 id="brochure-title" data-reveal="up">Our <em>Brochure.</em></h2>
+    <div class="brochure-grid" data-reveal="up">
+      {panels.map((alt, i) => <img src={`/images/brochure/panel-${panelFiles[i]}.webp`} alt={alt} width="500" height="1159" loading="lazy" />)}
+    </div>
+    <p data-reveal="up"><a class="text-link" href={brochure}>Download Our Brochure (PDF) <Arrow /></a></p>
+  </section>
 </Base>

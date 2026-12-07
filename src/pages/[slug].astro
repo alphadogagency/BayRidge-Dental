@@ -18,6 +18,10 @@ export function getStaticPaths() {
 interface Props { service?: Service; post?: Post; }
 const { service, post } = Astro.props;
 const more = post ? posts.filter(p => p.slug !== post.slug).slice(0, 3) : [];
+// Posts are sorted newest first: "Previous" is the older post, "Next" the newer one, as on the current site.
+const at = post ? posts.findIndex(p => p.slug === post.slug) : -1;
+const older = at >= 0 ? posts[at + 1] : undefined;
+const newer = at > 0 ? posts[at - 1] : undefined;
 ---
 {service && (
   <Base title={service.metaTitle} description={service.description}>
@@ -44,7 +48,13 @@ const more = post ? posts.filter(p => p.slug !== post.slug).slice(0, 3) : [];
       <p class="post-date">Posted <time datetime={post.date}>{formatDate(post.date)}</time></p>
     </PageHead>
     <div class="page-body wrap">
-      <article class="prose post-body" set:html={post.body} />
+      <div class="post-main">
+        <article class="prose post-body" set:html={post.body} />
+        <nav class="post-nav" aria-label="Posts">
+          {older ? <a class="text-link post-prev" href={`/${older.slug}/`} rel="prev"><span aria-hidden="true">←</span> Previous Post</a> : <span></span>}
+          {newer && <a class="text-link post-next" href={`/${newer.slug}/`} rel="next">Next Post <Arrow /></a>}
+        </nav>
+      </div>
       <VisitCard />
     </div>
     <section class="care other-services" aria-labelledby="more-posts-title">
