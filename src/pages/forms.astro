@@ -14,7 +14,7 @@ const forms = [
   <PageHead title="Patient Forms & Payment Options" lead="Find your new patient forms and payment options before you arrive." actions={false} />
 
   <section class="forms-section section wrap" aria-labelledby="forms-title">
-    <div class="split-intro" data-reveal="left"><h2 id="forms-title">Patient <em>Forms.</em></h2><p>Please complete all forms prior to your appointment. You can submit the forms online by clicking the ‘Submit’ button at the end of each or print and bring them to your appointment.</p></div>
+    <div class="split-intro" data-reveal="left"><h2 id="forms-title">Patient <em>Forms.</em></h2><p>Please complete all forms prior to your appointment. Print them and bring them with you to your visit.</p></div>
     <div class="patient-links form-links" data-reveal="right">
       {forms.map(([name, note, href]) => <a href={href}><span><strong>{name}</strong><small>{note} PDF.</small></span><Arrow /></a>)}
     </div>
