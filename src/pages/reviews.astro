@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Reviews from '../components/Reviews.astro';
+import CallPanel from '../components/CallPanel.astro';
+---
+<Base title="Reviews | BayRidge Dental In Webster, NY" description="Read what patients say about BayRidge Dental in Webster, NY, and share your own experience on Google or Yelp.">
+  <PageHead title="Reviews" lead="What our patients say about BayRidge Dental." actions={false} />
+  <Reviews heading={false} />
+  <CallPanel title="Ready To <em>Schedule?</em>" text="Call BayRidge Dental to schedule your visit. New patients are welcome." />
+</Base>

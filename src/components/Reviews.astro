@@ -1,0 +1,22 @@
+---
+import Arrow from './Arrow.astro';
+import { reviews, rating, googleReviewUrl, yelpReviewUrl } from '../data/reviews';
+interface Props { heading?: boolean; }
+const { heading = true } = Astro.props;
+---
+<section class="reviews section wrap" aria-labelledby={heading ? 'reviews-title' : undefined} aria-label={heading ? undefined : 'Patient reviews'}>
+  {heading && <div class="section-intro" data-reveal="up"><h2 id="reviews-title">What Our <em>Patients Say.</em></h2></div>}
+  <ul class="review-list">
+    {reviews.map(r => (
+      <li class="review-card" data-reveal="up">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote><p>{r.text}</p></blockquote>
+        <p class="review-by"><strong>{r.name}</strong><span>Posted on Google</span></p>
+      </li>
+    ))}
+  </ul>
+  <div class="review-foot" data-reveal="up">
+    <p class="review-rating"><strong>Google</strong> rating score: <strong>{rating.score}</strong> of 5, based on <strong>{rating.count} reviews</strong></p>
+    <div class="page-actions"><a class="button" href={googleReviewUrl} target="_blank" rel="noopener">Review Us On Google <Arrow /></a><a class="text-link" href={yelpReviewUrl} target="_blank" rel="noopener">Review Us On Yelp <Arrow /></a></div>
+  </div>
+</section>

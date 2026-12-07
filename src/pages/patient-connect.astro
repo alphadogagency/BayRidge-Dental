@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import Arrow from '../components/Arrow.astro';
+import { phone } from '../data/site';
+const signIn = 'https://rwlogin.com/PatientConnectAuthentication/SignIn';
+const register = 'https://rwlogin.com/PatientConnectAuthentication/RequestRegistration';
+---
+<Base title="Patient Connect | BayRidge Dental In Webster, NY" description="Sign in or register for PatientConnect to see your BayRidge Dental appointments, treatment history and balance, and to pay online.">
+  <PageHead title="Patient Connect" lead="PatientConnect gives you secure 24×7 web access to your account with BayRidge Dental." actions={false} />
+  <div class="page-body wrap">
+    <div class="prose">
+      <p>PatientConnect gives you secure 24×7 web access to your account with BayRidge Dental, including:</p>
+      <ul>
+        <li>Your appointment and treatment history</li>
+        <li>Ability to request appointments online</li>
+        <li>Your account and insurance balance</li>
+        <li>Convenient online payment options</li>
+      </ul>
+      <h2>Already Have An Account?</h2>
+      <p>If you already created a PatientConnect account, please click the Sign In button below.</p>
+      <div class="page-actions"><a class="button" href={signIn} target="_blank" rel="noopener">Sign In <Arrow /></a></div>
+      <h2>New To PatientConnect?</h2>
+      <p>If we have your email on file, please click the Register Here button below.</p>
+      <p>If you do not have an email on file, please call BayRidge Dental at <a href={phone.href}>{phone.display}</a> and ask us about your PatientConnect account.</p>
+      <div class="page-actions"><a class="button" href={register} target="_blank" rel="noopener">Register Here <Arrow /></a></div>
+    </div>
+    <VisitCard />
+  </div>
+</Base>

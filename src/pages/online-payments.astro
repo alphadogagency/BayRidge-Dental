@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Arrow from '../components/Arrow.astro';
+import { onlinePayments } from '../data/site';
+// The current site's page at this address has a title and no content.
+// It is kept here so the address works, pointing to the same payment portal the site already links.
+---
+<Base title="Online Payments | BayRidge Dental In Webster, NY" description="Pay your BayRidge Dental balance online, or see patient forms and payment options.">
+  <PageHead title="Online Payments" lead="Pay your BayRidge Dental balance online through our payment portal." trail={[{ label: 'Forms & Payments', href: '/forms/' }]} actions={false}>
+    <div class="page-actions"><a class="button" href={onlinePayments} target="_blank" rel="noopener">Make A Payment Online <Arrow /></a><a class="text-link" href="/forms/">Forms & Payment Options <Arrow /></a></div>
+  </PageHead>
+  <div class="page-end"></div>
+</Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { serviceLinks } from '../data/site';
+import Reviews from '../components/Reviews.astro';
 const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').map(s => [s.label, s.description, s.href]);
 ---
 <Base title="BayRidge Dental | Family Dentist In Webster, NY" description="Meet BayRidge Dental in Webster, NY. Explore family dentistry, same-day crowns, SureSmile clear aligners and more. Call to schedule your visit.">
@@ -57,6 +58,8 @@ const services = serviceLinks.filter(s => s.href !== '/restorative-dentistry/').
           <a href="/about/"><span>Take A Virtual Office Tour</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
       </section>
+
+      <Reviews />
 
       <section id="visit" class="visit section wrap" aria-labelledby="visit-title">
         <div class="visit-heading" data-reveal="up"><h2 id="visit-title">Visit BayRidge <em>In Webster.</em></h2><p>Serving Webster and the greater Rochester community.</p></div>
