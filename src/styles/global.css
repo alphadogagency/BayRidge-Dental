@@ -196,6 +196,14 @@ main{overflow-x:clip}
 @media (max-width:900px){.brochure{padding-bottom:80px}.brochure h2{font-size:41px}.brochure-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (max-width:620px){.brochure{padding-bottom:54px}.brochure h2{font-size:40px}.brochure-grid img{border-radius:14px}}
 
-/* ---------- Contact page message form ---------- */
-.contact-form{border-top:1px solid var(--line);padding-block:70px 80px;scroll-margin-top:110px}.contact-form h2{margin-bottom:28px}
-@media(max-width:620px){.contact-form{padding-block:48px 56px}}
+/* ---------- Contact page: details beside the form, map below ---------- */
+.contact{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;padding-bottom:90px}
+.contact-form{background:var(--stone);border-radius:32px;padding:46px 48px 40px;scroll-margin-top:130px}
+.contact-form h2{font-size:clamp(32px,3.2vw,44px);margin-bottom:22px}
+.contact-map{padding-bottom:90px}
+.contact-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.contact-map-head h2{font-size:clamp(32px,3.2vw,44px)}
+.contact-map .embed{aspect-ratio:21/8}
+@media(max-width:1100px){.contact{gap:45px}.contact-form{padding:38px 34px 32px}.contact-list>div{grid-template-columns:120px 1fr}}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:50px;padding-bottom:70px}.contact-map .embed{aspect-ratio:16/10}.contact-map{padding-bottom:70px}}
+@media(max-width:620px){.contact-form{padding:30px 22px 26px;border-radius:24px}.contact-map-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:20px}.contact-map .embed{aspect-ratio:4/5}.contact,.contact-map{padding-bottom:54px}}
