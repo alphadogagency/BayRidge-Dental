@@ -207,3 +207,6 @@ main{overflow-x:clip}
 @media(max-width:1100px){.contact{gap:45px}.contact-form{padding:38px 34px 32px}.contact-list>div{grid-template-columns:120px 1fr}}
 @media(max-width:900px){.contact{grid-template-columns:1fr;gap:50px;padding-bottom:70px}.contact-map .embed{aspect-ratio:16/10}.contact-map{padding-bottom:70px}}
 @media(max-width:620px){.contact-form{padding:30px 22px 26px;border-radius:24px}.contact-map-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:20px}.contact-map .embed{aspect-ratio:4/5}.contact,.contact-map{padding-bottom:54px}}
+
+/* Keep the long email address inside the screen on phones. */
+.contact-list dd{min-width:0}.contact-list a{overflow-wrap:anywhere}
