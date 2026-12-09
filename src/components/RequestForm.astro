@@ -1,0 +1,38 @@
+---
+import Arrow from './Arrow.astro';
+// Service choices match the current site's contact form.
+const options = ['Dental Cleaning/Exam', 'Cosmetic Dentistry', 'Filling(s)', 'Broken Tooth', 'Emergency', 'Other'];
+// Requests are sent to the Jotform form "BayRidge Dental — Request an Appointment".
+// The field names below are that form's own; if the Jotform form's fields change, update them here.
+// Jotform handles delivery, spam checks and the redirect to /thank-you/ (set in the form's Thank You Page settings).
+const jotformId = '263405448034050';
+const jotformAction = `https://hipaa-submit.jotform.com/submit/${jotformId}`;
+---
+<form class="request-form" method="post" action={jotformAction} accept-charset="utf-8" data-jotform={jotformId}>
+  <input type="hidden" name="formID" value={jotformId} />
+  <input type="hidden" name="simple_spc" value={jotformId} />
+  <p class="form-hint">Fields marked with * are required.</p>
+  <div class="field"><label for="name">Your Name *</label><input id="name" name="q2_q2_textbox0" type="text" autocomplete="name" required /></div>
+  <div class="field-pair">
+    <div class="field"><label for="email">Your Email *</label><input id="email" name="q3_q3_email1" type="email" autocomplete="email" required /></div>
+    <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="q4_q4_phone2[full]" type="tel" autocomplete="tel" required /></div>
+  </div>
+  <div class="field"><label for="service">Service Requested</label><select id="service" name="q5_q5_dropdown3">{options.map(o => <option>{o}</option>)}</select></div>
+  <div class="field"><label for="message">Your Message</label><textarea id="message" name="q6_q6_textarea4" rows="5"></textarea></div>
+  <div class="field honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+  <p class="form-fine">For a dental emergency, please call our office instead of using this form.</p>
+  <button class="button" type="submit">Send My Request <Arrow /></button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  // Jotform's own form marks real browser submissions this way; without it the request may be treated as spam.
+  document.querySelectorAll<HTMLFormElement>('form[data-jotform]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const id = form.dataset.jotform;
+      const spc = form.querySelector<HTMLInputElement>('input[name="simple_spc"]');
+      if (id && spc) spc.value = `${id}-${id}`;
+      const status = form.querySelector('.form-status');
+      if (status) status.textContent = 'Sending your request…';
+    });
+  });
+</script>

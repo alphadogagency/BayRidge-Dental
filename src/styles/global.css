@@ -195,3 +195,7 @@ main{overflow-x:clip}
 .post-nav .post-prev span{margin-right:8px}
 @media (max-width:900px){.brochure{padding-bottom:80px}.brochure h2{font-size:41px}.brochure-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (max-width:620px){.brochure{padding-bottom:54px}.brochure h2{font-size:40px}.brochure-grid img{border-radius:14px}}
+
+/* ---------- Contact page message form ---------- */
+.contact-form{border-top:1px solid var(--line);padding-block:70px 80px;scroll-margin-top:110px}.contact-form h2{margin-bottom:28px}
+@media(max-width:620px){.contact-form{padding-block:48px 56px}}

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Arrow from '../components/Arrow.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { phone, email, directions } from '../data/site';
 const map = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11634.880313632702!2d-77.50196!3d43.194384!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6819843024633e8e!2sBayRidge%20Dental!5e0!3m2!1sen!2sus!4v1638108843421!5m2!1sen!2sus';
 ---
@@ -18,11 +19,18 @@ const map = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11634.88031363
         <div><dt>Practice Address</dt><dd><address>1991 Empire Blvd<br />Webster, NY 14580</address><a class="text-link" href={directions}>Get Directions <Arrow /></a></dd></div>
         <div><dt>Hours Of Operation</dt><dd>Monday–Thursday, 8:30 am–5:00 pm<br />Friday, by appointment only</dd></div>
       </dl>
-      <div class="page-actions"><a class="button" href={phone.href}>Call {phone.display} <Arrow /></a><a class="text-link" href="/request-appointment/">Request An Appointment <Arrow /></a></div>
+      <div class="page-actions"><a class="button" href={phone.href}>Call {phone.display} <Arrow /></a><a class="text-link" href="#contact-form">Send Us A Message <Arrow /></a></div>
     </div>
     <div class="contact-map">
       <h2 class="map-title">Visit Our Location</h2>
       <div class="embed"><iframe src={map} title="Map showing BayRidge Dental at 1991 Empire Boulevard, Webster, NY" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <section class="contact-form wrap" id="contact-form" aria-labelledby="form-title">
+    <div class="request">
+      <h2 id="form-title">Send Us <em>A Message.</em></h2>
+      <RequestForm />
     </div>
   </section>
 
