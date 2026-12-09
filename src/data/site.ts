@@ -3,6 +3,8 @@ export const phone = { display: '585.347.4884', href: 'tel:+15853474884' };
 export const email = 'info@bayridgedentalcare.com';
 export const directions = 'https://goo.gl/maps/rc35rSyz2LH2';
 export const onlinePayments = 'https://www.patientsreach.com/payment/portal/BayRidge-Dental-Care/sign_in/';
+// Google Tag Manager container from Jordan (email, November 23, 2026). Tags are managed in GTM.
+export const gtmId = 'GTM-NWP29H7V';
 export const facebook = 'https://www.facebook.com/BayRidgeDentalCare/';
 
 export const navigation = [

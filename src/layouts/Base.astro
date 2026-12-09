@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../styles/global.css';
 import { phone, email, navigation, serviceLinks, onlinePayments, facebook } from '../data/site';
+import Gtm from '../components/Gtm.astro';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
@@ -30,8 +31,10 @@ const schema = {
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/images/bird.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Gtm />
   </head>
   <body>
+    <Gtm noscript />
     <a class="skip-link" href="#main">Skip To Content</a>
     <div class="utility"><div class="wrap"><span>General & Family Dentistry In Webster, NY</span><span class="utility-links"><a href="/forms/">Patient Forms & Payments</a><a href={onlinePayments}>Online Payments</a></span></div></div>
     <header class="header">

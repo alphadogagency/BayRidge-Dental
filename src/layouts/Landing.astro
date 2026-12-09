@@ -1,0 +1,277 @@
+---
+// Google Ads landing page: calls only, no site menu, hidden from search results.
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/global.css';
+import '../styles/landing.css';
+import Gtm from '../components/Gtm.astro';
+import { directions } from '../data/site';
+import { call, address, hours, mapEmbed, communities, areaServed, landingReviews, type Landing, type Cta } from '../data/landings';
+
+interface Props { page: Landing; }
+const { page } = Astro.props;
+const canonical = `https://bayridgedentalcare.com/${page.slug}`;
+const faq = page.blocks.find(b => b.type === 'faq');
+const dentist = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: 'BayRidge Dental',
+  url: 'https://bayridgedentalcare.com/',
+  telephone: '+1-585-347-4884',
+  image: 'https://bayridgedentalcare.com/images/office.webp',
+  logo: 'https://bayridgedentalcare.com/images/logo.png',
+  address: { '@type': 'PostalAddress', streetAddress: '1991 Empire Boulevard', addressLocality: 'Webster', addressRegion: 'NY', postalCode: '14580', addressCountry: 'US' },
+  areaServed,
+  founder: { '@type': 'Person', name: 'Joel A. Carangelo, DDS, FAGD' },
+  foundingDate: '2011',
+};
+const faqSchema = faq && faq.type === 'faq' ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+} : null;
+const phoneIcon = 'M5 4h4l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C9 20 4 15 3 6a2 2 0 0 1 2-2Z';
+const check = 'm5 12.5 4.5 4.5L19 7.5';
+const id = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="format-detection" content="telephone=yes" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:image" content="https://bayridgedentalcare.com/images/office.webp" />
+    <link rel="icon" type="image/png" href="/images/bird.png" />
+    <link rel="preload" as="image" href={page.hero.image.src} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(dentist)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+    <Gtm />
+  </head>
+  <body class="lp" id="top">
+    <Gtm noscript />
+    <a class="skip-link" href="#main">Skip To Content</a>
+    <header class="header lp-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="BayRidge Dental, back to top"><img src="/images/logo.png" alt="BayRidge Dental — Joel A. Carangelo, DDS, FAGD" width="700" height="279" /></a>
+        <span class="lp-header-place">Webster, NY · 1991 Empire Blvd</span>
+        <a class="button js-call lp-header-call" href={call.href} aria-label={call.label} data-cta-location="header"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg><span class="lp-call-long">Call </span>{call.display}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lp-hero">
+        <div class="wrap lp-hero-inner">
+          <div class="lp-hero-copy">
+            <p class="lp-eyebrow">{page.hero.eyebrow}</p>
+            <h1>{page.hero.h1}</h1>
+            <p class="lp-lead">{page.hero.lead}</p>
+            <a class="button lp-button-xl js-call" href={call.href} aria-label={call.label} data-cta-location="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>Call {call.display}</a>
+            <p class="lp-note">{page.hero.note}</p>
+            <ul class="lp-trust">{page.hero.trust.map(t => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={check}/></svg>{t}</li>)}</ul>
+            <a class="lp-stars" href="#reviews"><span aria-hidden="true">★★★★★</span> 5-star Google reviews from Webster patients</a>
+          </div>
+          <div class="lp-hero-media"><img src={page.hero.image.src} alt={page.hero.image.alt} width={page.hero.image.width} height={page.hero.image.height} fetchpriority="high" /></div>
+        </div>
+      </section>
+
+      {page.blocks.map(block => {
+        const cta = (c?: Cta) => c && (
+          <div class="lp-cta">
+            {c.note && <p>{c.note}</p>}
+            <a class="button js-call" href={call.href} aria-label={call.label} data-cta-location={c.where}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>{c.label}</a>
+          </div>
+        );
+        const tone = 'tone' in block && block.tone === 'stone' ? ' lp-stone' : '';
+        if (block.type === 'cards') return (
+          <section class={`lp-section${tone}`} aria-labelledby={id(block.h2)}>
+            <div class="wrap" data-reveal="up">
+              <div class={block.image ? 'lp-split' : 'lp-intro'}>
+                <div><h2 id={id(block.h2)}>{block.h2}</h2>{block.intro && <p>{block.intro}</p>}</div>
+                {block.image && <img class="lp-photo" src={block.image.src} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" />}
+              </div>
+              <ul class={`lp-cards lp-cards-${block.cards.length % 3 === 0 ? 3 : 4}`}>{block.cards.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+              {cta(block.cta)}
+            </div>
+          </section>
+        );
+        if (block.type === 'text') return (
+          <section class={`lp-section${tone}`} aria-labelledby={id(block.h2)}>
+            <div class={`wrap ${block.image ? 'lp-split' : 'lp-narrow'}`} data-reveal="up">
+              <div>
+                <h2 id={id(block.h2)}>{block.h2}</h2>
+                {block.paras.map(p => <p>{p}</p>)}
+                {block.subs && <div class="lp-subs">{block.subs.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>}
+                {block.callout && <p class="lp-callout">{block.callout}</p>}
+                {block.quote && <blockquote class="lp-quote"><p>“{block.quote[0]}”</p><cite>{block.quote[1]}</cite></blockquote>}
+                {block.note && <p class="lp-small">{block.note}</p>}
+                {cta(block.cta)}
+              </div>
+              {block.image && <img class="lp-photo" src={block.image.src} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" />}
+            </div>
+          </section>
+        );
+        if (block.type === 'table') return (
+          <section class={`lp-section${tone}`} aria-labelledby={id(block.h2)}>
+            <div class="wrap" data-reveal="up">
+              <div class="lp-intro"><div><h2 id={id(block.h2)}>{block.h2}</h2>{block.intro && <p>{block.intro}</p>}</div></div>
+              {block.caption && <h3 class="lp-table-title">{block.caption}</h3>}
+              <div class="lp-table"><table>
+                <thead><tr>{block.head.map((h, i) => i === 0 ? <td></td> : <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{block.rows.map(r => <tr><th scope="row">{r[0]}</th><td data-label={block.head[1]}>{r[1]}</td><td data-label={block.head[2]}>{r[2]}</td></tr>)}</tbody>
+              </table></div>
+              {block.after && <p class="lp-after">{block.after}</p>}
+              {cta(block.cta)}
+            </div>
+          </section>
+        );
+        if (block.type === 'steps') return (
+          <section class="lp-section" aria-labelledby={id(block.h2)}>
+            <div class={`wrap ${block.image ? 'lp-split' : 'lp-narrow'}`} data-reveal="up">
+              <div>
+                <h2 id={id(block.h2)}>{block.h2}</h2>
+                <ol class="lp-steps">{block.steps.map(([t, d]) => <li><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+                {cta(block.cta)}
+              </div>
+              {block.image && <img class="lp-photo" src={block.image.src} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" />}
+            </div>
+          </section>
+        );
+        if (block.type === 'list') return (
+          <section class="lp-section" aria-labelledby={id(block.h2)}>
+            <div class="wrap lp-narrow" data-reveal="up">
+              <h2 id={id(block.h2)}>{block.h2}</h2>
+              <ul class="lp-list">{block.items.map(i => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={check}/></svg>{i}</li>)}</ul>
+              {cta(block.cta)}
+              <p class="lp-small">{block.note}</p>
+            </div>
+          </section>
+        );
+        if (block.type === 'doctor') return (
+          <section class="lp-section" aria-labelledby={id(block.h2)}>
+            <div class="wrap lp-doctor" data-reveal="up">
+              <img src="/images/dr-carangelo.webp" alt="Dr. Joel A. Carangelo" width="600" height="781" loading="lazy" />
+              <div><h2 id={id(block.h2)}>{block.h2}</h2><p>{block.text}</p></div>
+            </div>
+          </section>
+        );
+        if (block.type === 'reviews') return (
+          <section class="lp-section lp-stone" id="reviews" aria-labelledby="reviews-title">
+            <div class="wrap" data-reveal="up">
+              <div class="lp-intro"><div><h2 id="reviews-title">What Our Patients Say</h2><p>Real 5-star Google reviews from BayRidge Dental patients.</p></div></div>
+              <ul class="lp-reviews">{block.order.map(k => landingReviews[k]).map(r => (
+                <li>
+                  <span class="lp-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                  {'title' in r && <strong class="lp-review-title">{r.title}</strong>}
+                  <blockquote><p>{r.text}</p></blockquote>
+                  <p class="lp-review-by"><strong>{r.name}</strong><span>Google</span></p>
+                </li>
+              ))}</ul>
+              {cta(block.cta)}
+            </div>
+          </section>
+        );
+        if (block.type === 'why') return (
+          <section class="lp-section lp-dark" aria-labelledby={id(block.h2)}>
+            <div class="wrap" data-reveal="up">
+              <h2 id={id(block.h2)}>{block.h2}</h2>
+              <ul class="lp-tiles">{block.tiles.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+              <div class="lp-cta"><a class="button lp-button-gold js-call" href={call.href} aria-label={call.label} data-cta-location={block.cta.where}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>{block.cta.label}</a></div>
+            </div>
+          </section>
+        );
+        if (block.type === 'area') return (
+          <section class="lp-section" aria-labelledby={id(block.h2)}>
+            <div class="wrap" data-reveal="up">
+              <div class="lp-area">
+                <div>
+                  <h2 id={id(block.h2)}>{block.h2}</h2>
+                  <p>{block.text}</p>
+                  <h3 class="lp-chips-title">Communities We Serve</h3>
+                  <ul class="lp-chips">{communities.map(c => <li>{c}</li>)}</ul>
+                  {cta(block.cta)}
+                  <a class="text-link" href={directions} target="_blank" rel="noopener">Get Directions</a>
+                </div>
+                <div class="lp-area-media">
+                  <img class="lp-photo" src="/images/office.webp" alt="BayRidge Dental office exterior on Empire Boulevard in Webster, NY" width="1100" height="620" loading="lazy" />
+                  <div class="lp-map" data-map={mapEmbed}><button type="button">Show The Map</button><span>1991 Empire Boulevard, Webster, NY 14580</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+        if (block.type === 'faq') return (
+          <section class="lp-section lp-stone" aria-labelledby={id(block.h2)}>
+            <div class="wrap lp-narrow" data-reveal="up">
+              <h2 id={id(block.h2)}>{block.h2}</h2>
+              <div class="lp-faq">{block.items.map(([q, a]) => <details><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>
+              <div class="lp-cta"><a class="button js-call" href={call.href} aria-label={call.label} data-cta-location="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>Call {call.display}</a></div>
+            </div>
+          </section>
+        );
+      })}
+
+      <section class="lp-final" id="final-cta" aria-labelledby="final-title" style={page.final.image ? `--final-image:url(${page.final.image})` : undefined}>
+        <div class="wrap">
+          <h2 id="final-title">{page.final.h2}</h2>
+          <p>{page.final.text}</p>
+          <a class="button lp-button-gold lp-button-xl js-call" href={call.href} aria-label={call.label} data-cta-location="final-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>Call {call.display}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-footer">
+      <div class="wrap">
+        <img src="/images/logo.png" alt="BayRidge Dental" width="700" height="279" loading="lazy" />
+        <p>BayRidge Dental · {address} · <a class="js-call" href={call.href} aria-label={call.label} data-cta-location="footer">{call.display}</a></p>
+        <p>{hours}</p>
+        <p><a href={directions} target="_blank" rel="noopener">Get Directions</a></p>
+        {page.footnotes?.map(n => <p class="lp-small">{n}</p>)}
+        <p class="lp-small">© {new Date().getFullYear()} BayRidge Dental. Joel A. Carangelo, DDS, FAGD.</p>
+      </div>
+    </footer>
+
+    <a class="lp-sticky js-call" href={call.href} aria-label={call.label} data-cta-location="sticky-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={phoneIcon}/></svg>Call {call.display}</a>
+
+    <script is:inline define:vars={{ slug: page.slug }}>
+      window.dataLayer = window.dataLayer || [];
+      document.querySelectorAll('.js-call').forEach(function (el) {
+        el.addEventListener('click', function () {
+          window.dataLayer.push({ event: 'call_click', cta_location: el.dataset.ctaLocation, landing_page: slug });
+        });
+      });
+      document.querySelectorAll('.lp-map').forEach(function (box) {
+        box.querySelector('button').addEventListener('click', function () {
+          var frame = document.createElement('iframe');
+          frame.src = box.dataset.map;
+          frame.title = 'Map showing BayRidge Dental at 1991 Empire Boulevard, Webster, NY';
+          frame.loading = 'lazy';
+          frame.referrerPolicy = 'no-referrer-when-downgrade';
+          box.replaceChildren(frame);
+        });
+      });
+      var sticky = document.querySelector('.lp-sticky');
+      var finalBand = document.getElementById('final-cta');
+      if (sticky && finalBand && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { sticky.classList.toggle('lp-sticky-hidden', entries[0].isIntersecting); }, { threshold: 0.35 }).observe(finalBand);
+      }
+      var motion = matchMedia('(prefers-reduced-motion: reduce)');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('reveal-pending'); io.unobserve(e.target); } });
+        }, { threshold: 0.05 });
+        groups.forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('reveal-pending'); io.observe(el); });
+        document.addEventListener('focusin', function (e) { var g = e.target.closest && e.target.closest('[data-reveal]'); if (g) g.classList.remove('reveal-pending'); });
+      }
+    </script>
+  </body>
+</html>
