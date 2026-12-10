@@ -210,3 +210,16 @@ main{overflow-x:clip}
 
 /* Keep the long email address inside the screen on phones. */
 .contact-list dd{min-width:0}.contact-list a{overflow-wrap:anywhere}
+
+/* Town pages and answer pages */
+.footer-areas{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-size:13px;padding-bottom:26px}
+.footer-areas strong{font-weight:600;margin-right:6px}
+.footer-areas a{text-decoration:none}
+.footer-areas a:hover{text-decoration:underline}
+.town-directions{margin-top:22px}
+.facts{margin:0 0 10px;border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;font-weight:600;padding-top:3px}
+.facts dd{margin:0;font-size:17px}
+.answers h2{font-size:clamp(24px,2.1vw,30px);margin:44px 0 12px}
+@media(max-width:600px){.facts>div{grid-template-columns:1fr;gap:4px}.facts dd{font-size:16px}}

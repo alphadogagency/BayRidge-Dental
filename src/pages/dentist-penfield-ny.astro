@@ -1,0 +1,5 @@
+---
+import Town from '../layouts/Town.astro';
+import { towns } from '../data/towns';
+---
+<Town town={towns.find(t => t.key === 'penfield')!} />

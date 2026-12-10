@@ -1,0 +1,32 @@
+---
+// One town page. Copy and facts live in src/data/towns.ts.
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import VisitCard from '../components/VisitCard.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Reviews from '../components/Reviews.astro';
+import OtherServices from '../components/OtherServices.astro';
+import Arrow from '../components/Arrow.astro';
+import type { Town } from '../data/towns';
+interface Props { town: Town; }
+const { town } = Astro.props;
+const title = `Dentist Near ${town.name}, NY`;
+---
+<Base title={`${title} | BayRidge Dental In Webster`} description={town.description}>
+  <PageHead title={title} lead={town.lead} image={{ src: '/images/office.webp', alt: 'BayRidge Dental’s illuminated office in Webster', width: 1100, height: 620, position: '50% 60%' }} />
+  <div class="page-body wrap">
+    <article class="prose">
+      {town.blocks.map(([type, content]) => {
+        if (type === 'h2') return <h2 set:html={content} />;
+        if (type === 'h3') return <h3 set:html={content} />;
+        if (type === 'p') return <><p set:html={content} />{(content as string).includes('1991 Empire Boulevard') && <p class="town-directions"><a class="text-link" href={town.directions} target="_blank" rel="noopener">Get Directions From {town.name} <Arrow /></a></p>}</>;
+        if (type === 'ul') return <ul>{(content as string[]).map(item => <li set:html={item} />)}</ul>;
+        return <ol>{(content as string[]).map(item => <li set:html={item} />)}</ol>;
+      })}
+    </article>
+    <VisitCard />
+  </div>
+  <Reviews />
+  <CallPanel title={town.closing.title} text={town.closing.text} />
+  <OtherServices />
+</Base>

@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../styles/global.css';
 import { phone, email, navigation, serviceLinks, onlinePayments, facebook } from '../data/site';
+import { towns } from '../data/towns';
 import Gtm from '../components/Gtm.astro';
 
 interface Props { title: string; description: string; }
@@ -31,6 +32,7 @@ const schema = {
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/images/bird.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
     <Gtm />
   </head>
   <body>
@@ -51,7 +53,7 @@ const schema = {
     <main id="main">
       <slot />
     </main>
-    <footer class="footer"><div class="wrap"><div class="footer-main"><a class="brand" href="/" aria-label="BayRidge Dental home"><img src="/images/logo.png" alt="BayRidge Dental" width="700" height="279" loading="lazy" /></a><div><h2>Let’s Stay In Touch</h2><a href={phone.href}>{phone.display}</a><a href={`mailto:${email}`}>{email}</a><a href="/contact/">Contact Our Office</a><a href="/request-appointment/">Request An Appointment</a><a href={facebook}>Facebook</a></div><div><h2>Our Services</h2>{serviceLinks.map(s => <a href={s.href}>{s.short}</a>)}<a href="/suresmile-clear-aligners/">SureSmile Clear Aligners</a><a href="/same-day-dentist/">Same-Day Appointments</a></div><div><h2>Find Your Way</h2><a href="/about/">About BayRidge</a><a href="/our-staff/">Our Team</a><a href="/services/">All Dental Services</a><a href="/bayridge-dental-savings-plan/">Savings Plan</a><a href="/forms/">Forms & Payments</a><a href={onlinePayments}>Online Payments</a><a href="/patient-connect/">Patient Connect</a><a href="/reviews/">Reviews</a><a href="/blog/">Blog</a></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} BayRidge Dental</span><span>1991 Empire Boulevard, Webster, NY 14580</span><span>Dental Marketing by <a href="https://alphadogdentalmarketing.com">Alpha Dog Dental</a></span></div></div></footer>
+    <footer class="footer"><div class="wrap"><div class="footer-main"><a class="brand" href="/" aria-label="BayRidge Dental home"><img src="/images/logo.png" alt="BayRidge Dental" width="700" height="279" loading="lazy" /></a><div><h2>Let’s Stay In Touch</h2><a href={phone.href}>{phone.display}</a><a href={`mailto:${email}`}>{email}</a><a href="/contact/">Contact Our Office</a><a href="/request-appointment/">Request An Appointment</a><a href={facebook}>Facebook</a></div><div><h2>Our Services</h2>{serviceLinks.map(s => <a href={s.href}>{s.short}</a>)}<a href="/suresmile-clear-aligners/">SureSmile Clear Aligners</a><a href="/same-day-dentist/">Same-Day Appointments</a></div><div><h2>Find Your Way</h2><a href="/about/">About BayRidge</a><a href="/our-staff/">Our Team</a><a href="/services/">All Dental Services</a><a href="/bayridge-dental-savings-plan/">Savings Plan</a><a href="/forms/">Forms & Payments</a><a href={onlinePayments}>Online Payments</a><a href="/patient-connect/">Patient Connect</a><a href="/reviews/">Reviews</a><a href="/blog/">Blog</a></div></div><p class="footer-areas"><strong>Areas We Serve</strong>{towns.map(t => <a href={`/${t.slug}/`}>{t.name}</a>)}</p><div class="footer-bottom"><span>© {new Date().getFullYear()} BayRidge Dental</span><span>1991 Empire Boulevard, Webster, NY 14580</span><span>Dental Marketing by <a href="https://alphadogdentalmarketing.com">Alpha Dog Dental</a></span></div></div></footer>
     <!-- Practice By Numbers "Text us" web chat, carried over from the current site at Dr. Carangelo's request (Dec 9, 2026). Not loaded on the ad landing pages. -->
     <script is:inline async src="https://appcontent.practicenumbers.com/phone_number_replace_f9ac068afd7d403185eba4d9fad5f063.js"></script>
     <script>

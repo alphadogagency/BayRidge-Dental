@@ -1,0 +1,46 @@
+---
+// Hidden answer pages, one per town page. Not in the menu or footer; written as short questions and
+// answers so search and AI tools can quote them. Facts come from src/data/towns.ts.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import VisitCard from '../../components/VisitCard.astro';
+import CallPanel from '../../components/CallPanel.astro';
+import Arrow from '../../components/Arrow.astro';
+import { towns, answers, type Town } from '../../data/towns';
+export function getStaticPaths() {
+  return towns.map(town => ({ params: { town: town.answersSlug }, props: { town } }));
+}
+interface Props { town: Town; }
+const { town } = Astro.props;
+const qa = answers(town);
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const title = `Dentist Near ${town.name}, NY: Quick Answers`;
+---
+<Base title={`${title} | BayRidge Dental`} description={`Short answers about BayRidge Dental for patients from ${town.name}, NY: location, hours, services, same-day emergency appointments and new patients.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <PageHead title={title} lead={`Short answers about BayRidge Dental for patients from ${town.name}, New York.`} trail={[{ label: `Dentist Near ${town.name}, NY`, href: `/${town.slug}/` }]} />
+  <div class="page-body wrap">
+    <article class="prose answers">
+      <dl class="facts">
+        <div><dt>Practice</dt><dd>BayRidge Dental, general and family dentistry</dd></div>
+        <div><dt>Dentist</dt><dd>Dr. Joel A. Carangelo, DDS, FAGD</dd></div>
+        <div><dt>Address</dt><dd>1991 Empire Boulevard, Webster, NY 14580</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+15853474884">585.347.4884</a></dd></div>
+        <div><dt>Hours</dt><dd>Monday–Thursday 8:30 am–5:00 pm; Friday by appointment only</dd></div>
+        <div><dt>From {town.name}</dt><dd>{town.miles[0].toUpperCase() + town.miles.slice(1)} by road from {town.from}</dd></div>
+        <div><dt>{town.name} ZIP {town.zips.length > 1 ? 'Codes' : 'Code'}</dt><dd>{town.zips.join(', ')}</dd></div>
+        <div><dt>New Patients</dt><dd>Welcome</dd></div>
+      </dl>
+      {qa.map(([q, a]) => <><h2>{q}</h2><p>{a}</p></>)}
+      <h2>Where Can I Read More?</h2>
+      <p>See <a href={`/${town.slug}/`}>our page for {town.name} patients</a>, <a href="/services/">all dental services</a>, <a href="/about/">about Dr. Carangelo</a> and <a href="/reviews/">patient reviews</a>.</p>
+      <p class="town-directions"><a class="text-link" href={town.directions} target="_blank" rel="noopener">Get Directions From {town.name} <Arrow /></a></p>
+    </article>
+    <VisitCard />
+  </div>
+  <CallPanel title={town.closing.title} text={town.closing.text} />
+</Base>
